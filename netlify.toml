@@ -1,0 +1,4 @@
+# Netlify reads this by itself. Leave its own build settings empty.
+[build]
+  publish = "docs"
+  command = "node tools/stamp.mjs"
