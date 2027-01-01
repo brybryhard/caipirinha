@@ -1,10 +1,10 @@
 // Caipirinha offline: the app itself is kept on the phone; lessons are kept when "Save offline" is tapped
-const SHELL='caipirinha-shell-5a439add26',LESSONS='caipirinha-lessons',FILES=["./", "logo.png", "manifest.webmanifest", "icon-180.png", "icon-192.png", "data/lessons.json", "data/quiz.json", "data/tests.json", "data/intake.json"];
+const SHELL='caipirinha-shell-8b3957a579',LESSONS='caipirinha-lessons',FILES=["./", "logo.png", "manifest.webmanifest", "icon-180.png", "icon-192.png", "data/lessons.json", "data/quiz.json", "data/tests.json", "data/intake.json", "data/verbs.json", "data/songs.json"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('caipirinha-shell-')&&n!==SHELL).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
-  if(/\/track-\d+\.(mp3|json)$/.test(u.pathname))e.respondWith(lesson(r));
+  if(/\/(track-\d+\.(mp3|json)|words-\w+\.mp3)$/.test(u.pathname))e.respondWith(lesson(r));
   else e.respondWith(app(r));
 });
 async function app(r){
